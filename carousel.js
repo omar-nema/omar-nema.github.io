@@ -6,6 +6,8 @@ class Carousel {
 
     const imgPaths = JSON.parse(container.dataset.imgs);
     this.captions = container.dataset.captions ? JSON.parse(container.dataset.captions) : [];
+    // Optional per-slide size multipliers, e.g. data-scales='[1, 0.8]'
+    this.scales = container.dataset.scales ? JSON.parse(container.dataset.scales) : [];
     this.imgCap = container.dataset.cap || '1200px';
     const addTopMargin = container.dataset.topMargin === 'true';
 
@@ -13,6 +15,7 @@ class Carousel {
       path: d,
       type: d.includes('mp4') || d.includes('avi') || d.includes('mov') ? 'video' : 'image',
       caption: this.captions[i] || null,
+      scale: this.scales[i] || 1,
     }));
 
     this.render(addTopMargin);
@@ -39,7 +42,7 @@ class Carousel {
       this.slideEls.forEach((slide) => {
         const media = slide.querySelector('img, video');
         if (media) {
-          media.style.maxHeight = this._maxH + 'px';
+          media.style.maxHeight = this._maxH * (media.dataset.scale || 1) + 'px';
         }
       });
     }
@@ -86,8 +89,9 @@ class Carousel {
 
       if (img.type === 'image') {
         const imgEl = document.createElement('img');
-        imgEl.style.maxWidth = `min(98vw, ${this.imgCap})`;
-        imgEl.style.maxHeight = `${this._maxH}px`;
+        imgEl.dataset.scale = img.scale;
+        imgEl.style.maxWidth = `calc(min(98vw, ${this.imgCap}) * ${img.scale})`;
+        imgEl.style.maxHeight = `${this._maxH * img.scale}px`;
         imgEl.src = img.path;
         // Handle load event — also check .complete for cached images
         imgEl.addEventListener('load', () => this.initSlideSize());
@@ -98,8 +102,9 @@ class Carousel {
         videoEl.loop = true;
         videoEl.muted = true;
         videoEl.playsInline = true;
-        videoEl.style.maxWidth = `min(98vw, ${this.imgCap})`;
-        videoEl.style.maxHeight = `${this._maxH}px`;
+        videoEl.dataset.scale = img.scale;
+        videoEl.style.maxWidth = `calc(min(98vw, ${this.imgCap}) * ${img.scale})`;
+        videoEl.style.maxHeight = `${this._maxH * img.scale}px`;
         const source = document.createElement('source');
         source.src = img.path;
         source.type = img.path.includes('.mov') ? 'video/quicktime' : 'video/mp4';
@@ -214,7 +219,7 @@ class Carousel {
     this.slideEls.forEach((slide) => {
       const media = slide.querySelector('img, video');
       if (media) {
-        media.style.maxWidth = `min(98vw, ${newCap})`;
+        media.style.maxWidth = `calc(min(98vw, ${newCap}) * ${media.dataset.scale || 1})`;
       }
     });
     // Re-measure height since width change affects rendered height

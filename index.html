@@ -29,26 +29,35 @@
       <div class="intro">
         <h2>Hi, I'm Omar!</h2>
         <p>
-          I lead the Graphing &amp; Search teams at <strong>Datadog</strong>. I also teach at <strong>CUNY Graduate Center</strong>. Before: I studied design at <strong>Parsons</strong>, built healthcare products at <strong>Arcadia</strong>, and studied engineering at <strong>Brown</strong>. I live in Queens, New York.
+          I lead product for Graphing &amp; Search at <strong>Datadog</strong>, a team of 80 engineers and 5 PMs building agent interfaces, dashboards, and SQL. I also teach at <strong>CUNY Graduate Center</strong>.
+        </p>
+        <p>
+          Before: I studied design at <strong>Parsons</strong>, built healthcare products at <strong>Arcadia</strong>, and studied engineering at <strong>Brown</strong>. I live in Queens, New York.
         </p>
       </div>
 
       <div class="text-container">
         <div class="content-block">
           <div class="text-block">
-            <h1>Leading Graphing &amp; Search at Datadog</h1>
+            <h1>Building agent-forward interfaces at Datadog</h1>
             <div class="section-date">2026 – now</div>
             <p>
-              I lead product for Graphing &amp; Search at Datadog, working with 4 PMs and 80 engineers on dashboards, notebooks, SQL, spreadsheets, and search.
+              Lately I’ve been occupied with the question: what does an interface look like when software starts investigating alongside you? My answer has taken two forms:
             </p>
-            <p>We’re building:</p>
-            <ul>
-              <li>A link from operational data to business impact</li>
-              <li>Datadog for external agents: bringing interactive analysis into the AI tools, terminals, and chat apps where people already work</li>
-              <li>Expressive querying, programmatic analysis for complex questions</li>
-              <li>Human–agent collaboration from first principles: new ways for users and agents to analyze data together</li>
-            </ul>
+            <p>
+              <strong>Creating new interfaces for agent collaboration:</strong> chat panels work for single-threaded investigation, but engineers using Datadog are typically exploring multiple hypotheses in parallel. We created Canvas for agent collaboration, a non-linear dashboard that allows you to see the presence of agents, steer them via comments, and gracefully manage multiple interweaving investigations.
+            </p>
+            <p>
+              <strong>Bringing Datadog to the interfaces where people already work:</strong> customers increasingly use chat apps like Claude and Gemini for ad hoc investigation. This typically returns a wall of text, which is hard to parse, and hard to trust. My team built MCP Apps to serve existing trusted content, and generate new visuals on the fly directly inside external chat apps. It’s now used by over half of our customer base.
+            </p>
           </div>
+          <div
+            data-carousel
+            data-imgs='["/assets/dog/canvas.mp4","/assets/dog/external-agent.png","/assets/dog/mcp-apps-funnel.mp4","/assets/dog/bits-cli.gif"]'
+            data-scales='[1, 1, 1, 0.8]'
+            data-captions='["Canvas is a shared workspace where people and agents investigate together. Tag Bits in a comment, and it reads the whole canvas and replies in the thread with what’s breaking","External agents work in Canvas and other Datadog products. See ChatGPT and other agents work live in the canvas, as if they are your coworker","My team built out Datadog’s MCP Apps, which puts interactive analyses from Datadog in the chat apps that customers use","Bits CLI puts Datadog’s agent in your terminal, giving it access to Datadog data alongside local code"]'
+            data-top-margin="true"
+          ></div>
         </div>
 
         <div class="content-block">
@@ -59,10 +68,7 @@
               My initial focus at Datadog was Data Visualization and Querying. I started by creating more expressive data analysis tools. In parallel, I studied how customers move through an investigation. As my understanding in this space matured in my first year at Datadog, I developed a vision for how to automate investigation.
             </p>
             <p>
-              In year two, I conceived and shipped the first step towards my vision for automated investigation: Watchdog Explains. In near-realtime, this feature automatically detects anomalies on dashboards, and picks apart the exact dimensions, and code changes contributing to the anomaly. Watchdog Explains is reliable for triage: it runs quickly, meets users in their natural investigation flow, and shows strong recall. It is now widely used by humans and agents.
-            </p>
-            <p>
-              As LLMs matured, we moved beyond triage to automating root cause analysis. The challenge then became: how do we meet the user in their workflow, build trust, and gradually change their approach to investigation? We shipped automated investigation on dashboards, which shows evidence and next steps for solving issues across the stack.
+              In year two, I conceived and shipped the first step towards my vision for automated investigation: Watchdog Explains. In near-realtime, this feature automatically detects anomalies on dashboards, and picks apart the exact dimensions and code changes contributing to the anomaly. As LLMs matured, I moved from triage to automating root cause analysis directly. The challenge has now shifted from reliability to speed and trust-building with our users.
             </p>
             <p>
               Through this work, I saw how agents struggle with information retrieval and contextual grounding. I built out the Search team to address those gaps, focusing on agentic search tooling.

@@ -368,3 +368,35 @@ strong {
     -webkit-overflow-scrolling: inherit;
   }
 }
+
+/* Copy-link icon on section headings */
+.has-heading-link {
+  cursor: pointer;
+  scroll-margin-top: 40px;
+}
+
+.heading-link {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 0.3em;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: #9a9a9a;
+  font-size: 0.6em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.has-heading-link:hover .heading-link,
+.heading-link:focus-visible,
+.heading-link.copied {
+  opacity: 1;
+}
+
+.heading-link:hover,
+.heading-link.copied {
+  color: #000;
+}

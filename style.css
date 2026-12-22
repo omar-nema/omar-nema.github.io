@@ -380,6 +380,8 @@ strong {
   align-items: center;
   vertical-align: middle;
   margin-left: 0.3em;
+  /* Cancels the icon's own width so it can never wrap onto an empty line */
+  margin-right: calc(-1.3em - 8px);
   padding: 4px;
   border: none;
   background: none;
@@ -399,4 +401,13 @@ strong {
 .heading-link:hover,
 .heading-link.copied {
   color: #000;
+}
+
+/* Tighter on mobile so the icon stays inside the 22px side padding */
+@media only screen and (max-width: 700px) {
+  .heading-link {
+    margin-left: 0;
+    margin-right: calc(-1em - 4px);
+    padding: 2px;
+  }
 }

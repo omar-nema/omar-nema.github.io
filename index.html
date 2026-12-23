@@ -43,15 +43,15 @@
             </p>
             <p>
               <strong>Human-agent collaboration requires new interfaces</strong><br>
-              Chat panels work for single-threaded investigation, but engineers using Datadog are typically exploring multiple hypotheses in parallel. We created <strong>Canvas</strong> for agent collaboration, a non-linear dashboard that allows you to see the presence of agents, steer them via comments, and gracefully manage multiple interweaving investigations.
+              Chat panels don’t scale well for multi-threaded investigations. We created <strong>Canvas</strong> for agent collaboration, which allows you to see the presence of agents, steer them via comments, and gracefully manage multiple interweaving investigations.
             </p>
             <p>
               <strong>Beyond MCP and API, agents require new types of data inputs</strong><br>
-              Agents consume information differently than people do, which means tool design, data structures, and retrieval tradeoffs all have to be optimized for them directly. We built <strong>Agentic Search</strong> with this principle, creating recall-optimized rankers trained on evals (separate from our click-optimized UI search tools).
+              Agents consume information differently than people do, so tool design and retrieval have to be optimized for them directly. We built <strong>Agentic Search</strong> with this principle, creating recall-optimized rankers trained on evals.
             </p>
             <p>
               <strong>The UI needs to become more portable, while retaining auditability</strong><br>
-              Adhoc Datadog investigations will continue to move to CLI tools, and chat apps like Claude, Cursor, Gemini. These tools typically return text, with little direct supporting evidence. My team built Datadog's <strong>MCP Apps</strong> to bring live visualizations and auditable queries directly into external chat apps. It’s been adopted by over half our customer base.
+              Ad-hoc Datadog investigations will continue to move to CLI tools, and chat apps like Claude. These tools typically return text without live supporting evidence. My team built Datadog's <strong>MCP Apps</strong> to bring visualizations and auditable queries directly into external chat apps. Now adopted by over half our customer base.
             </p>
           </div>
           <div

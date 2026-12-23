@@ -105,7 +105,7 @@ header {
 
 h1 {
   font-size: 32px;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 h2 {
@@ -113,7 +113,8 @@ h2 {
 }
 
 .section-date {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   padding: 4px 10px;
   border: 1px solid #d3d9ef;
   border-radius: 10px;
@@ -122,10 +123,6 @@ h2 {
   font-weight: 400;
   line-height: 1.2;
   color: black;
-}
-
-h1 + .section-date {
-  margin-top: -12px;
 }
 
 .text-block li {
@@ -303,6 +300,7 @@ strong {
 @media only screen and (max-width: 700px) {
   h1 {
     font-size: 26px;
+    margin-bottom: 20px;
   }
   h2 {
     font-size: 22px;

@@ -1,3 +1,6 @@
+// Matches the mobile breakpoint in style.css
+const MOBILE_QUERY = window.matchMedia('(max-width: 700px)');
+
 class Carousel {
   constructor(container) {
     this.container = container;
@@ -6,7 +9,11 @@ class Carousel {
 
     const imgPaths = JSON.parse(container.dataset.imgs);
     this.captions = container.dataset.captions ? JSON.parse(container.dataset.captions) : [];
-    // Optional per-slide size multipliers, e.g. data-scales='[1, 0.8]'
+    // Optional mobile overrides, keyed by slide index:
+    // data-mobile-captions='{"0": "Shorter caption"}', data-mobile-hidden='[1]'
+    this.mobileCaptions = JSON.parse(container.dataset.mobileCaptions || '{}');
+    this.mobileHidden = JSON.parse(container.dataset.mobileHidden || '[]');
+    // Optional per-slide size multipliers, e.g. data-scales='[1, 0.8]' (desktop only)
     this.scales = container.dataset.scales ? JSON.parse(container.dataset.scales) : [];
     this.imgCap = container.dataset.cap || '1200px';
     const addTopMargin = container.dataset.topMargin === 'true';
@@ -19,7 +26,8 @@ class Carousel {
     }));
 
     this.render(addTopMargin);
-    this.initSlideSize();
+    this.applyViewport();
+    MOBILE_QUERY.addEventListener('change', () => this.applyViewport());
     window.addEventListener('resize', () => this.initSlideSize());
   }
 
@@ -155,6 +163,30 @@ class Carousel {
     });
   }
 
+  isHidden(i) {
+    return MOBILE_QUERY.matches && this.mobileHidden.includes(i);
+  }
+
+  // Apply captions, hidden slides and scales for the current viewport
+  applyViewport() {
+    const mobile = MOBILE_QUERY.matches;
+    this.imgsWithTypes.forEach((img, i) => {
+      const slide = this.slideEls[i];
+      const display = this.isHidden(i) ? 'none' : '';
+      slide.style.display = display;
+      this.dotEls[i].style.display = display;
+
+      const cap = slide.querySelector('.slide-caption');
+      if (cap) {
+        cap.textContent = (mobile && this.mobileCaptions[i]) || img.caption;
+      }
+      slide.querySelector('img, video').dataset.scale = mobile ? 1 : img.scale;
+    });
+
+    if (this.isHidden(this.currSlide)) this.next();
+    this.updateCap(this.imgCap);
+  }
+
   initSlideSize() {
     // Step 1: reset to viewport max (same as Svelte)
     const viewportMax = Math.max(0, window.innerHeight - 100);
@@ -187,22 +219,22 @@ class Carousel {
     });
   }
 
-  next() {
-    if (this.currSlide < this.imgsWithTypes.length - 1) {
-      this.currSlide++;
-    } else {
-      this.currSlide = 0;
+  // Move by one slide, wrapping around and skipping hidden slides
+  step(dir) {
+    const n = this.imgsWithTypes.length;
+    for (let i = 0; i < n; i++) {
+      this.currSlide = (this.currSlide + dir + n) % n;
+      if (!this.isHidden(this.currSlide)) break;
     }
     this.updateClasses();
   }
 
+  next() {
+    this.step(1);
+  }
+
   prev() {
-    if (this.currSlide > 0) {
-      this.currSlide--;
-    } else {
-      this.currSlide = this.imgsWithTypes.length - 1;
-    }
-    this.updateClasses();
+    this.step(-1);
   }
 
   goTo(index) {

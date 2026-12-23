@@ -174,6 +174,8 @@ strong {
 }
 
 .slides {
+  /* Horizontal swipes go to the carousel; vertical ones still scroll the page */
+  touch-action: pan-y pinch-zoom;
   padding: 10px;
   height: 100%;
   position: relative;
@@ -193,8 +195,12 @@ strong {
 }
 
 .slide.curr {
-  transform: translate(-50%, -50%);
+  transform: translate(calc(-50% + var(--drag, 0px)), -50%);
   opacity: 1;
+}
+
+.slides.dragging .slide.curr {
+  transition: none;
 }
 
 .slide.before {

@@ -26,6 +26,7 @@ class Carousel {
     }));
 
     this.render(addTopMargin);
+    this.initSwipe();
     this.applyViewport();
     MOBILE_QUERY.addEventListener('change', () => this.applyViewport());
     window.addEventListener('resize', () => this.initSlideSize());
@@ -161,6 +162,81 @@ class Carousel {
         this.initSlideSize();
       }
     });
+  }
+
+  // Touch swiping. The current slide follows the finger; releasing past a
+  // threshold (or with a quick flick) changes slide. Swipes stop at the first
+  // and last slide, while taps, arrows and dots work as usual.
+  initSwipe() {
+    const el = this.slidesEl;
+    let start = null;
+    let dx = 0;
+    let horizontal = false;
+    let swiped = false;
+
+    const reset = () => {
+      start = null;
+      horizontal = false;
+      el.classList.remove('dragging');
+      el.style.removeProperty('--drag');
+    };
+
+    el.addEventListener('touchstart', (e) => {
+      reset();
+      swiped = false;
+      dx = 0;
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      start = { x: t.clientX, y: t.clientY, time: e.timeStamp };
+    }, { passive: true });
+
+    el.addEventListener('touchmove', (e) => {
+      if (!start) return;
+      if (e.touches.length !== 1) return reset();
+      const t = e.touches[0];
+      dx = t.clientX - start.x;
+      const dy = t.clientY - start.y;
+      if (!horizontal) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+        // Vertical movement is a page scroll, so leave it alone
+        if (Math.abs(dy) >= Math.abs(dx)) return reset();
+        horizontal = true;
+        swiped = true;
+        el.classList.add('dragging');
+      }
+      // Resist when there is no slide in that direction
+      const canMove = this.neighbor(dx < 0 ? 1 : -1) !== null;
+      el.style.setProperty('--drag', (canMove ? dx : dx * 0.25) + 'px');
+    }, { passive: true });
+
+    el.addEventListener('touchend', (e) => {
+      if (!start || !horizontal) return reset();
+      const speed = Math.abs(dx) / Math.max(1, e.timeStamp - start.time);
+      const far = Math.abs(dx) > 60 || (Math.abs(dx) > 20 && speed > 0.4);
+      const target = this.neighbor(dx < 0 ? 1 : -1);
+      reset();
+      // Only the click fired by this same touch should be ignored
+      setTimeout(() => { swiped = false; }, 50);
+      if (far && target !== null) this.goTo(target);
+    });
+
+    el.addEventListener('touchcancel', reset);
+
+    // A swipe should not also count as a tap
+    el.addEventListener('click', (e) => {
+      if (!swiped) return;
+      swiped = false;
+      e.stopPropagation();
+      e.preventDefault();
+    }, true);
+  }
+
+  // Index of the nearest visible slide in a direction, or null at the ends
+  neighbor(dir) {
+    for (let i = this.currSlide + dir; i >= 0 && i < this.imgsWithTypes.length; i += dir) {
+      if (!this.isHidden(i)) return i;
+    }
+    return null;
   }
 
   isHidden(i) {
